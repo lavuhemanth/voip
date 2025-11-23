@@ -1,0 +1,39 @@
+<include>
+  <context name="default">
+    <extension name="local-extension">
+      <condition field="destination_number" expression="^(\d{3,5})$">
+        <action application="set" data="tenant_id=${domain_name}" />
+        <action application="set" data="ringback=%(2000,4000,440.0,480.0)" />
+        <action application="set" data="record_session=true" />
+        <action application="export" data="execute_on_answer=record_session ${strftime(%Y-%m-%d)}/${uuid}.wav" />
+        <action application="bridge" data="user/${destination_number}@${domain_name}" />
+      </condition>
+    </extension>
+  </context>
+
+  <context name="twilio-inbound">
+    <extension name="twilio-did">
+      <condition field="destination_number" expression="^(.*)$">
+        <action application="set" data="hangup_after_bridge=true" />
+        <action application="set" data="record_session=true" />
+        <action application="export" data="execute_on_answer=record_session ${strftime(%Y-%m-%d)}/${uuid}.wav" />
+        <action application="curl"
+          data="POST|${param:backend_api}/tenant/call/events?tenantSlug=${sip_to_host}|callId=${uuid}&amp;direction=inbound&amp;from=${caller_id_number}&amp;to=${destination_number}" />
+        <action application="lua" data="ivr_router.lua ${destination_number}" />
+      </condition>
+    </extension>
+  </context>
+
+  <context name="outbound">
+    <extension name="international">
+      <condition field="destination_number" expression="^\+?(\d+)$">
+        <action application="export" data="origination_uuid=${uuid}" />
+        <action application="set" data="sip_h_X-Org-Slug=${domain_name}" />
+        <action application="export" data="nolocal:execute_on_answer=record_session ${strftime(%Y-%m-%d)}/${uuid}.wav" />
+        <action application="bridge" data="sofia/gateway/twilio-termination/+${1}" />
+      </condition>
+    </extension>
+  </context>
+</include>
+
+

@@ -1,0 +1,14 @@
+node_modules
+.DS_Store
+dist
+build
+coverage
+.env
+*.log
+tmp
+.turbo
+.parcel-cache
+.vite
+.eslintcache
+docker/volumes
+

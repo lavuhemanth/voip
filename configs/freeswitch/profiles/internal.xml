@@ -1,0 +1,49 @@
+<profile name="internal-wss">
+  <aliases>
+    <alias name="internal" />
+  </aliases>
+  <settings>
+    <param name="sip-ip" value="$${local_ip_v4}" />
+    <param name="rtp-ip" value="$${local_ip_v4}" />
+    <param name="ws-binding" value=":5066" />
+    <param name="wss-binding" value=":7443" />
+    <param name="tls" value="true" />
+    <param name="tls-only" value="true" />
+    <param name="tls-cert-dir" value="/etc/freeswitch/tls" />
+    <param name="tls-passphrase" value="$${tls_passphrase}" />
+    <param name="tls-verify-date" value="true" />
+    <param name="tls-verify-policy" value="all" />
+    <param name="enable-timer" value="true" />
+    <param name="apply-candidate-acl" value="rfc1918.auto" />
+    <param name="webrtc" value="true" />
+    <param name="dtls-srtp" value="true" />
+    <param name="rtcp-audio-interval-msec" value="5000" />
+    <param name="context" value="default" />
+    <param name="apply-inbound-acl" value="lan" />
+    <param name="ext-rtp-ip" value="$${external_sip_ip}" />
+    <param name="ext-sip-ip" value="$${external_sip_ip}" />
+    <param name="manage-presence" value="true" />
+    <param name="force-register-domain" value="true" />
+    <param name="auth-calls" value="true" />
+    <param name="delete-subs-on-register" value="true" />
+    <param name="inbound-codec-prefs" value="opus,PCMU,PCMA" />
+    <param name="outbound-codec-prefs" value="opus,PCMU,PCMA" />
+    <param name="stun-enabled" value="true" />
+    <param name="stun-server" value="stun:stun.l.google.com:19302" />
+    <param name="turn-enabled" value="true" />
+    <param name="turn-server" value="$${turn_server}" />
+    <param name="turn-username" value="$${turn_username}" />
+    <param name="turn-password" value="$${turn_password}" />
+    <param name="enable-100rel" value="true" />
+    <param name="force-register-db-domain" value="$${domain}" />
+    <param name="force-register-db" value="true" />
+    <param name="inbound-proxy-media" value="true" />
+    <param name="disable-srtp" value="false" />
+    <param name="rtp-timeout-sec" value="60" />
+    <param name="rtp-hold-timeout-sec" value="600" />
+  </settings>
+  <gateways>
+  </gateways>
+</profile>
+
+

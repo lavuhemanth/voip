@@ -1,0 +1,43 @@
+<profile name="twilio-trunk">
+  <settings>
+    <param name="sip-ip" value="$${external_sip_ip}" />
+    <param name="rtp-ip" value="$${external_rtp_ip}" />
+    <param name="context" value="twilio-inbound" />
+    <param name="apply-inbound-acl" value="$${twilio_acl_name}" />
+    <param name="ext-sip-ip" value="$${external_sip_ip}" />
+    <param name="ext-rtp-ip" value="$${external_rtp_ip}" />
+    <param name="sip-port" value="5080" />
+    <param name="tls" value="true" />
+    <param name="tls-only" value="true" />
+    <param name="tls-bind-params" value="transport=tls" />
+    <param name="inbound-codec-prefs" value="PCMU,PCMA,opus" />
+    <param name="outbound-codec-prefs" value="PCMU,PCMA,opus" />
+    <param name="require-secure-rtp" value="false" />
+    <param name="accept-blind-reg" value="false" />
+    <param name="challenge-realm" value="auto_from" />
+    <param name="sip-align-media" value="true" />
+    <param name="sip-invite-domain" value="$${twilio_sip_domain}" />
+    <param name="sip-force-contact" value="NDLB-connectile-dysfunction" />
+    <param name="record-path" value="/var/lib/freeswitch/recordings" />
+    <param name="record-template" value="${strftime(%Y/%m/%d)}/${uuid}.wav" />
+    <param name="manage-presence" value="false" />
+    <param name="nonce-ttl" value="3600" />
+  </settings>
+  <gateways>
+    <gateway name="twilio-termination">
+      <param name="proxy" value="$${twilio_sip_domain}" />
+      <param name="register" value="false" />
+      <param name="caller-id-in-from" value="true" />
+      <param name="caller-id-asserted" value="auto" />
+      <param name="extension" value="$${twilio_aor}" />
+      <param name="expire-seconds" value="3600" />
+      <param name="password" value="$${twilio_auth_token}" />
+      <param name="username" value="$${twilio_aor}" />
+      <param name="retry-seconds" value="30" />
+      <param name="context" value="outbound" />
+      <param name="register-transport" value="tls" />
+    </gateway>
+  </gateways>
+</profile>
+
+
